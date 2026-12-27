@@ -1,0 +1,76 @@
+<div class="top">
+  <h1>الموظف</h1>
+  <div class="counters">
+    @for (n of [1, 2]; track n) {
+      <button [class.on]="counter() === n" [disabled]="busy()" (click)="choose(n)">شباك {{ n }}</button>
+    }
+  </div>
+</div>
+
+@if (failed()) {
+  <p class="failed" role="alert">مش قادرين نوصل للسيرفر.</p>
+}
+
+@if (view(); as view) {
+  <section class="stats">
+    <div class="mint"><strong>{{ view.done }}</strong><span>خلصوا</span></div>
+    <div class="yellow"><strong>{{ view.waiting.length }}</strong><span>في الانتظار</span></div>
+    <div class="lavender">
+      <strong>{{ view.averageMinutes === null ? '-' : view.averageMinutes + ' د' }}</strong>
+      <span>متوسط الكشف</span>
+    </div>
+  </section>
+
+  <section class="current">
+    <p class="soft">دلوقتي عندك</p>
+    @if (view.current; as current) {
+      <bdi class="number">{{ current.number }}</bdi>
+      <h2>{{ current.customerName ?? current.serviceName }}</h2>
+      <p class="soft">{{ current.serviceName }}</p>
+    } @else {
+      <img src="ticket.svg" alt="" width="120">
+      <h2>مفيش حد دلوقتي</h2>
+    }
+  </section>
+
+  <button class="main" [disabled]="busy() || (!view.current && !view.waiting.length)" (click)="act('next')">
+    التالي
+  </button>
+
+  @if (view.current; as current) {
+    <div class="actions">
+      <button [disabled]="busy()" (click)="act('recall')">نادي تاني</button>
+      <button [disabled]="busy()" (click)="act('finish')">خلّصت</button>
+      <button [disabled]="busy()" (click)="act('no-show')">ما جاش</button>
+      <button [disabled]="busy()" (click)="act('put-back/' + current.id)">رجّعه</button>
+    </div>
+  }
+
+  <h2 class="title">اللي بعدهم</h2>
+  <ul>
+    @for (ticket of view.waiting; track ticket.id; let i = $index) {
+      <li>
+        <span class="avatar" [style.background]="colors[i % colors.length]">
+          {{ (ticket.customerName ?? ticket.serviceName).charAt(0) }}
+        </span>
+        <span class="who">{{ ticket.customerName ?? ticket.serviceName }}</span>
+        <bdi class="tag">{{ ticket.number }}</bdi>
+      </li>
+    } @empty {
+      <li class="soft">مفيش حد مستني</li>
+    }
+  </ul>
+
+  @if (view.skipped.length) {
+    <h2 class="title">ما جوش</h2>
+    <ul>
+      @for (ticket of view.skipped; track ticket.id) {
+        <li>
+          <bdi class="tag">{{ ticket.number }}</bdi>
+          <span class="who">{{ ticket.customerName ?? ticket.serviceName }}</span>
+          <button class="small" [disabled]="busy()" (click)="act('put-back/' + ticket.id)">رجّعه</button>
+        </li>
+      }
+    </ul>
+  }
+}

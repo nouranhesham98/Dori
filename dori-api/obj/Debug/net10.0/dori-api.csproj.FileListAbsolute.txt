@@ -161,3 +161,4 @@ C:\Users\hp\AppData\Local\Temp\dori-step4\final\dori-api.deps.json
 C:\Users\hp\AppData\Local\Temp\dori-step4\final\dori-api.runtimeconfig.json
 C:\Users\hp\AppData\Local\Temp\dori-step4\final\dori-api.dll
 C:\Users\hp\AppData\Local\Temp\dori-step4\final\dori-api.pdb
+D:\Projects\Dori\dori-api\obj\Debug\net10.0\dori-api.sourcelink.json

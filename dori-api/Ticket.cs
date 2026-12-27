@@ -11,6 +11,8 @@ class Ticket
     public TicketStatus Status { get; set; }
     public DateTime TakenAt { get; set; }
     public DateTime? CalledAt { get; set; }
+    public DateTime? RecalledAt { get; set; }
+    public DateTime? DoneAt { get; set; }
     public int? Counter { get; set; }
 
     public string Number => ServiceLetter + Count;

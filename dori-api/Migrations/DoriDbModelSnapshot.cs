@@ -74,6 +74,12 @@ namespace dori_api.Migrations
                     b.Property<DateOnly>("Day")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("DoneAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RecalledAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ServiceLetter")
                         .IsRequired()
                         .HasColumnType("TEXT");

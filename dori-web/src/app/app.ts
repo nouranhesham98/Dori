@@ -1,32 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { QueueApi, Service } from './queue-api';
-
-type Status = 'loading' | 'ready' | 'error';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  private readonly api = inject(QueueApi);
-
-  protected readonly services = signal<Service[]>([]);
-  protected readonly status = signal<Status>('loading');
-  protected readonly colors = ['var(--yellow)', 'var(--lavender)', 'var(--mint)'];
-
-  constructor() {
-    this.load();
-  }
-
-  protected load() {
-    this.status.set('loading');
-    this.api.getServices().subscribe({
-      next: (services) => {
-        this.services.set(services);
-        this.status.set('ready');
-      },
-      error: () => this.status.set('error'),
-    });
-  }
-}
+export class App {}

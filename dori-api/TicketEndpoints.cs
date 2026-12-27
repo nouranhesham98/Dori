@@ -23,7 +23,7 @@ static class TicketEndpoints
         var today = Today;
         var ticket = await db.Tickets
             .Where(t => t.Day == today && t.Status == TicketStatus.Serving)
-            .OrderByDescending(t => t.CalledAt)
+            .OrderByDescending(t => t.RecalledAt ?? t.CalledAt)
             .FirstOrDefaultAsync();
         return Results.Json(ticket is null ? null : new NowServing(ticket.Number, ticket.Counter));
     }

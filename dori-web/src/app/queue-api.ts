@@ -24,6 +24,20 @@ export interface Ticket {
   waitMinutes: number;
   currentNumber: string | null;
 }
+export interface StaffTicket {
+  id: string;
+  number: string;
+  serviceName: string;
+  customerName: string | null;
+}
+
+export interface StaffView {
+  current: StaffTicket | null;
+  waiting: StaffTicket[];
+  skipped: StaffTicket[];
+  done: number;
+  averageMinutes: number | null;
+}
 
 @Injectable({ providedIn: 'root' })
 export class QueueApi {
@@ -47,5 +61,12 @@ export class QueueApi {
 
   leave(id: string) {
     return this.http.post<Ticket>(`/api/tickets/${id}/leave`, {});
+  }
+  getStaff(counter: number) {
+    return this.http.get<StaffView>(`/api/staff/${counter}`);
+  }
+
+  staffAction(counter: number, action: string) {
+    return this.http.post<StaffView>(`/api/staff/${counter}/${action}`, {});
   }
 }

@@ -19,5 +19,6 @@ app.MapGet("/api/services", (DoriDb db) =>
     db.Services.OrderBy(service => service.Letter).ToListAsync());
 
 app.MapTickets();
+app.MapStaff();
 
 app.Run("http://localhost:5000");

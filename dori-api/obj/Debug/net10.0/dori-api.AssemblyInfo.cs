@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("dori-api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+31d70b26b3bfa17224e15ce3208c9397c88f5a0a")]
 [assembly: System.Reflection.AssemblyProductAttribute("dori-api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dori-api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
