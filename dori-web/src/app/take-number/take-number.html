@@ -1,0 +1,41 @@
+<h1>خد رقمك</h1>
+<p class="soft">اختار الخدمة وتابع دورك من موبايلك.</p>
+
+<section class="now">
+  <div>
+    @if (now(); as now) {
+      <p>بننادي على</p>
+      <bdi class="now-number">{{ now.number }}</bdi>
+      <p><strong>شباك {{ now.counter }}</strong></p>
+    } @else {
+      <p><strong>لسه محدش اتنادى</strong></p>
+    }
+  </div>
+  <img src="ticket.svg" alt="" width="140">
+</section>
+
+<label class="name">
+  اسمك (اختياري، وبيظهر للموظف)
+  <input #name maxlength="40" autocomplete="off">
+</label>
+
+@if (failed()) {
+  <p class="failed" role="alert">ما اتحفظش. جرّب تاني.</p>
+}
+
+<section class="services">
+  @if (status() === 'loading') {
+    <p class="soft">بنحمّل الخدمات…</p>
+  } @else if (status() === 'error') {
+    <p>مش قادرين نوصل للسيرفر.</p>
+    <button class="retry" (click)="load()">جرّب تاني</button>
+  }
+
+  @for (service of services(); track service.letter; let i = $index) {
+    <button class="service" [disabled]="taking()" (click)="take(service, name.value)">
+      <span class="letter" [style.background]="colors[i % colors.length]">{{ service.letter }}</span>
+      <span class="service-name">{{ service.name }}</span>
+      <span>{{ service.minutes }} د</span>
+    </button>
+  }
+</section>

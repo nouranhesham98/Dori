@@ -1,0 +1,16 @@
+<section class="services">
+  @if (status() === 'loading') {
+    <p class="soft">بنحمّل الخدمات…</p>
+  } @else if (status() === 'error') {
+    <p>مش قادرين نوصل للسيرفر.</p>
+    <button class="retry" (click)="load()">جرّب تاني</button>
+  }
+
+  @for (service of services(); track service.letter; let i = $index) {
+    <button class="service">
+      <span class="letter" [style.background]="colors[i % colors.length]">{{ service.letter }}</span>
+      <span class="service-name">{{ service.name }}</span>
+      <span>{{ service.minutes }} د</span>
+    </button>
+  }
+</section>

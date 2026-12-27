@@ -1,0 +1,109 @@
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0;
+  padding: 18px 22px;
+  background: var(--peach);
+  border-radius: 28px;
+}
+
+.now-number {
+  color: var(--coral);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.services {
+  display: grid;
+  gap: 14px;
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 100px;
+  padding: 14px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid transparent;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.service:hover {
+  border-color: var(--coral);
+}
+
+.service-name {
+  flex: 1;
+  font-size: 22px;
+  text-align: start;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.retry {
+  min-height: 48px;
+  background: var(--coral);
+  color: #ffffff;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.service:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.name {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 16px;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.name input {
+  min-height: 48px;
+  padding: 4px 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--peach);
+  border-radius: 16px;
+  font: inherit;
+}
+
+.failed {
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  background: var(--yellow);
+  border-radius: 18px;
+  font-weight: 600;
+}

@@ -1,0 +1,23 @@
+:root {
+  --bg: #fff8f1;
+  --card: #ffffff;
+  --ink: #3d2c4a;
+  --soft: #6f6078;
+  --coral: #f4715f;
+  --peach: #ffe3d3;
+  --yellow: #fff0bf;
+  --lavender: #ece4fa;
+  --mint: #d5f1e3;
+  --shadow: 0 8px 24px rgba(61, 44, 74, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Cairo, Tahoma, sans-serif;
+}

@@ -1,0 +1,70 @@
+@if (offline()) {
+  <p class="note" role="status">مش قادرين نوصل للسيرفر. اللي قدّامك ممكن يكون قديم.</p>
+}
+
+@if (ticket(); as ticket) {
+  @if (ticket.customerName) {
+    <h2>أهلاً يا {{ ticket.customerName }}</h2>
+  }
+
+  @switch (ticket.status) {
+    @case ('waiting') {
+      <section class="hello">
+        <img src="ticket.svg" alt="" width="150">
+        <h1 role="status">{{ title() }}</h1>
+        @if (ticket.ahead) {
+          <p class="soft">قدّامك {{ ticket.ahead }}، خليك مرتاح لحد ما ننادي عليك</p>
+        }
+      </section>
+
+      <section class="card">
+        <p class="soft">رقمك · {{ ticket.serviceName }}</p>
+        <bdi class="number">{{ ticket.number }}</bdi>
+        <dl>
+          <div><dd><bdi>{{ ticket.currentNumber ?? '-' }}</bdi></dd><dt>الدور الحالي</dt></div>
+          <div><dd>{{ ticket.ahead }}</dd><dt>قبلك</dt></div>
+          <div><dd>{{ ticket.waitMinutes }} د</dd><dt>الانتظار</dt></div>
+        </dl>
+      </section>
+
+      <div class="line">
+        @if (ticket.ahead > 3) {
+          <span class="more"><bdi>+{{ ticket.ahead - 3 }}</bdi></span>
+        }
+        @for (number of ticket.aheadNumbers; track number) {
+          <bdi>{{ number }}</bdi>
+        }
+        <bdi class="me">{{ ticket.number }}</bdi>
+      </div>
+
+      <button class="cancel" (click)="leave()">{{ confirming() ? 'متأكد؟ دوس تاني' : 'إلغاء دوري' }}</button>
+    }
+    @case ('serving') {
+      <section class="called" role="status">
+        <h1>دورك جه!</h1>
+        <p>اتفضل على شباك</p>
+        <span class="counter">{{ ticket.counter }}</span>
+        <p>رقمك <bdi>{{ ticket.number }}</bdi></p>
+      </section>
+    }
+    @default {
+      <section class="card">
+        <p class="soft">{{ ticket.serviceName }}</p>
+        <bdi class="number">{{ ticket.number }}</bdi>
+        <h2 role="status">
+          @switch (ticket.status) {
+            @case ('done') { خلصت، شكراً ليك }
+            @case ('skipped') { اتنادى عليك وماكنتش موجود. كلّم الموظف يرجّعك. }
+            @case ('left') { لغيت الرقم ده }
+          }
+        </h2>
+      </section>
+      <button class="main" (click)="newNumber()">رقم جديد</button>
+    }
+  }
+} @else if (notFound()) {
+  <section class="card"><h2>مفيش رقم كده النهارده</h2></section>
+  <button class="main" (click)="newNumber()">رقم جديد</button>
+} @else if (!offline()) {
+  <p class="soft">بنحمّل رقمك…</p>
+}
